@@ -47,6 +47,19 @@ def get_tasks():
     return jsonify({"count": len(SAMPLE_TASKS), "tasks": SAMPLE_TASKS}), 200
 
 
+@app.route("/api/info")
+def get_info():
+    """Return application metadata."""
+    return jsonify(
+        {
+            "app": APP_NAME,
+            "version": APP_VERSION,
+            "author": "suryakant Singh",
+            "endpoints": ["/", "/health", "/api/tasks", "/api/info"],
+        }
+    ), 200
+
+
 if __name__ == "__main__":
     port = int(os.getenv("PORT", "5000"))
     app.run(host="0.0.0.0", port=port)
